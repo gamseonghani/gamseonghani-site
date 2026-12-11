@@ -1371,6 +1371,7 @@
 <p><strong>Q. 맨발 걷기가 좋다던데, 해도 될까요?</strong></p>
 <p>아픈 동안에는 딱딱하거나 울퉁불퉁한 바닥을 맨발로 오래 걸으면 뒤꿈치에 부담이 될 수 있습니다. 통증이 가라앉은 뒤 부드러운 바닥에서 짧게 시작하는 것이 좋습니다.</p>
 <p>더 쉽게 풀어 쓴 이야기는 <a href="https://blog.naver.com/breezer-dr/224447115947">네이버 블로그 4일차 글</a>에서 보실 수 있습니다.</p>
+<p>발·발목 진료에서 살피는 내용은 <a href="/foot.html">발·발목 질환 진료 안내</a>에서 확인하실 수 있습니다.</p>
 <hr>
 <p><em>이 글은 실제 진료 중 접한 질문을 바탕으로, 개인정보 보호를 위해 일부 내용을 재구성한 건강정보 콘텐츠입니다. 개인의 증상과 진찰 결과에 따라 진단 및 치료 방향은 달라질 수 있습니다.</em></p>
 <p><em>이 글은 의료법 제56조 및 의료광고 관련 규정을 준수하여 작성된 건강 정보 글입니다. 치료 효과와 경과는 개인에 따라 다를 수 있으며, 정확한 진단과 치료는 의료진의 진료를 통해 확인하시기 바랍니다.</em></p>
@@ -1555,7 +1556,10 @@
     };
     // 2026년 추석 연휴 임시 휴진 (9/24 목 ~ 9/26 토). 9/27(일)은 원래 일요일 휴진.
     var holidayRanges = [
-      { start: '2026-09-24', end: '2026-09-26', label: '추석 연휴', resume: '9/28(월) 정상 진료' }
+      { start: '2026-09-24', end: '2026-09-26', label: '추석 연휴', resume: '9/28(월) 정상 진료' },
+      // 네이버 플레이스 휴진 안내 반영
+      { start: '2026-12-25', end: '2026-12-25', label: '성탄절', resume: '12/26(토) 진료' },
+      { start: '2027-01-01', end: '2027-01-01', label: '신정', resume: '1/2(토) 진료' }
     ];
 
     // 공휴일 단축진료 (휴진은 아니고, 09:30~14:30 점심시간 없이 진료)
@@ -1566,10 +1570,10 @@
 
     var badge = document.getElementById('statusBadge');
     var text = document.getElementById('statusText');
-    var now = new Date();
-    var day = now.getDay();
-    var nowVal = now.getHours() + now.getMinutes() / 60;
-    var todayStr = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+    var now = new Date(Date.now() + 9 * 3600 * 1000); // 한국시간(Asia/Seoul) 기준, getUTC* 값이 곧 한국시간
+    var day = now.getUTCDay();
+    var nowVal = now.getUTCHours() + now.getUTCMinutes() / 60;
+    var todayStr = now.getUTCFullYear() + '-' + ('0' + (now.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + now.getUTCDate()).slice(-2);
     var activeHoliday = holidayRanges.filter(function(h){ return todayStr >= h.start && todayStr <= h.end; })[0];
     var special = specialHours[todayStr];
     var today = special || hours[day];

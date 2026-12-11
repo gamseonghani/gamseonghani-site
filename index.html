@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://gamseonghani.com/">
 <meta name="naver-site-verification" content="da2f67e311443332d323c9818c95486b3a136700" />
 <meta name="google-site-verification" content="YOP50nyUE8TR6Hl7I-7gyCnk-I_HQjLz48q8pIFfv2M" />
-<meta name="description" content="경기 남양주 우리동네 주치의, 감성한의원 - 턱, 발, 척추, 뇌와 전신 경락의 균형을 살펴 통증의 원인부터 치료합니다. 원장 권오경.">
+<meta name="description" content="경기 남양주 우리동네 주치의, 감성한의원 - 뇌와 전신 경락의 균형까지 함께 보며 턱·발·척추 통증의 원인을 살피고 진료합니다. 원장 권오경.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="감성한의원">
 <meta property="og:title" content="남양주 우리동네 주치의 | 감성한의원">
@@ -1226,7 +1226,8 @@
                 <span class="hd">토요일</span><span class="ht">09:30 – 14:30 <small>(점심시간 없음)</small></span>
                 <span class="hd">평일 점심시간</span><span class="ht">13:00 – 14:00</span>
                 <span class="hd">일요일</span><span class="ht">휴진</span>
-                <small class="hn">공휴일 진료는 전화(031-566-1075)로 확인해 주세요.</small>
+                <span class="hd">접수 마감</span><span class="ht">월·수·금 19:30<br>화·목 18:30 / 토 14:00</span>
+                <small class="hn">공휴일 진료는 전화(031-566-1075)로 확인해 주세요. 12/25(금)·1/1(금)은 휴진합니다.</small>
               </span>
             </div>
           </div>
@@ -1389,7 +1390,10 @@
     };
     // 2026년 추석 연휴 임시 휴진 (9/24 목 ~ 9/26 토). 9/27(일)은 원래 일요일 휴진.
     var holidayRanges = [
-      { start: '2026-09-24', end: '2026-09-26', label: '추석 연휴', resume: '9/28(월) 정상 진료' }
+      { start: '2026-09-24', end: '2026-09-26', label: '추석 연휴', resume: '9/28(월) 정상 진료' },
+      // 네이버 플레이스 휴진 안내 반영
+      { start: '2026-12-25', end: '2026-12-25', label: '성탄절', resume: '12/26(토) 진료' },
+      { start: '2027-01-01', end: '2027-01-01', label: '신정', resume: '1/2(토) 진료' }
     ];
 
     // 공휴일 단축진료 (휴진은 아니고, 09:30~14:30 점심시간 없이 진료)
@@ -1400,10 +1404,10 @@
 
     var badge = document.getElementById('statusBadge');
     var text = document.getElementById('statusText');
-    var now = new Date();
-    var day = now.getDay();
-    var nowVal = now.getHours() + now.getMinutes() / 60;
-    var todayStr = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+    var now = new Date(Date.now() + 9 * 3600 * 1000); // 한국시간(Asia/Seoul) 기준, getUTC* 값이 곧 한국시간
+    var day = now.getUTCDay();
+    var nowVal = now.getUTCHours() + now.getUTCMinutes() / 60;
+    var todayStr = now.getUTCFullYear() + '-' + ('0' + (now.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + now.getUTCDate()).slice(-2);
     var activeHoliday = holidayRanges.filter(function(h){ return todayStr >= h.start && todayStr <= h.end; })[0];
     var special = specialHours[todayStr];
     var today = special || hours[day];

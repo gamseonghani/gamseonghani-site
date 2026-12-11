@@ -1506,7 +1506,10 @@
     };
     // 2026년 추석 연휴 임시 휴진 (9/24 목 ~ 9/26 토). 9/27(일)은 원래 일요일 휴진.
     var holidayRanges = [
-      { start: '2026-09-24', end: '2026-09-26', label: '추석 연휴', resume: '9/28(월) 정상 진료' }
+      { start: '2026-09-24', end: '2026-09-26', label: '추석 연휴', resume: '9/28(월) 정상 진료' },
+      // 네이버 플레이스 휴진 안내 반영
+      { start: '2026-12-25', end: '2026-12-25', label: '성탄절', resume: '12/26(토) 진료' },
+      { start: '2027-01-01', end: '2027-01-01', label: '신정', resume: '1/2(토) 진료' }
     ];
 
     // 공휴일 단축진료 (휴진은 아니고, 09:30~14:30 점심시간 없이 진료)
@@ -1517,10 +1520,10 @@
 
     var badge = document.getElementById('statusBadge');
     var text = document.getElementById('statusText');
-    var now = new Date();
-    var day = now.getDay();
-    var nowVal = now.getHours() + now.getMinutes() / 60;
-    var todayStr = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+    var now = new Date(Date.now() + 9 * 3600 * 1000); // 한국시간(Asia/Seoul) 기준, getUTC* 값이 곧 한국시간
+    var day = now.getUTCDay();
+    var nowVal = now.getUTCHours() + now.getUTCMinutes() / 60;
+    var todayStr = now.getUTCFullYear() + '-' + ('0' + (now.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + now.getUTCDate()).slice(-2);
     var activeHoliday = holidayRanges.filter(function(h){ return todayStr >= h.start && todayStr <= h.end; })[0];
     var special = specialHours[todayStr];
     var today = special || hours[day];

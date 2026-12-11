@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>발 · 발목 질환 | 감성한의원</title>
+<link rel="canonical" href="https://gamseonghani.com/foot.html">
 <meta name="description" content="경기 남양주 다산 감성한의원 발·발목 질환 진료. 평발, 족저근막염, 발목 염좌·족근동 증후군, 족근관 증후군, 지간신경종, 종자골염, 무지외반, X자 다리·다리 길이 차이, 소아 평발을 발의 정렬과 움직임까지 함께 살펴 진료합니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="감성한의원">
@@ -926,6 +927,7 @@
           <span class="cond-site">뒤꿈치 안쪽 아래</span>
         </div>
         <p class="cond-intro">족저근막은 뒤꿈치뼈에서 발가락 뿌리까지 이어져 활의 시위처럼 아치를 받쳐 주는 질긴 막입니다. 걸을 때마다 생기는 당김이 뒤꿈치에 붙는 한 자리로 모이고, 이 부담이 반복되면 통증이 생깁니다. 오래된 경우는 염증보다 부착부가 두꺼워지고 약해진 변화가 중심이라 회복에 시간이 걸립니다.</p>
+        <p class="cond-intro">아침에 일어나 첫발을 디딜 때 뒤꿈치가 아픈 이유는 칼럼 <a href="/column/plantar-fasciitis-morning-heel-pain/">아침 첫발에 뒤꿈치가 아픈 이유, 족저근막과 종아리에서 찾습니다</a>에서 정리했습니다.</p>
         <div class="cond-cols">
           <div class="cond-col">
             <h4>이런 증상이 있어요</h4>
@@ -1446,16 +1448,19 @@
     };
     // 2026년 추석 연휴 임시 휴진 (9/24 목 ~ 9/26 토). 9/27(일)은 원래 일요일 휴진.
     var holidayRanges = [
-      { start: '2026-09-24', end: '2026-09-26', label: '추석 연휴', resume: '9/28(월) 정상 진료' }
+      { start: '2026-09-24', end: '2026-09-26', label: '추석 연휴', resume: '9/28(월) 정상 진료' },
+      // 네이버 플레이스 휴진 안내 반영
+      { start: '2026-12-25', end: '2026-12-25', label: '성탄절', resume: '12/26(토) 진료' },
+      { start: '2027-01-01', end: '2027-01-01', label: '신정', resume: '1/2(토) 진료' }
     ];
 
     var badge = document.getElementById('statusBadge');
     var text = document.getElementById('statusText');
-    var now = new Date();
-    var day = now.getDay();
+    var now = new Date(Date.now() + 9 * 3600 * 1000); // 한국시간(Asia/Seoul) 기준, getUTC* 값이 곧 한국시간
+    var day = now.getUTCDay();
     var today = hours[day];
-    var nowVal = now.getHours() + now.getMinutes() / 60;
-    var todayStr = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+    var nowVal = now.getUTCHours() + now.getUTCMinutes() / 60;
+    var todayStr = now.getUTCFullYear() + '-' + ('0' + (now.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + now.getUTCDate()).slice(-2);
     var activeHoliday = holidayRanges.filter(function(h){ return todayStr >= h.start && todayStr <= h.end; })[0];
 
     function fmt(v){
