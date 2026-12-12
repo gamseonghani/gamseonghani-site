@@ -2,6 +2,22 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<!-- Google Analytics 4 (감성한의원) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-643ZEV47KS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-643ZEV47KS');
+  // 전화·네이버 예약 버튼 클릭 측정
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) gtag('event', 'phone_click', { link_url: h });
+    else if (h.indexOf('map.naver.com') > -1 || h.indexOf('booking.naver.com') > -1 || h.indexOf('naver.me') > -1) gtag('event', 'naver_place_click', { link_url: h.slice(0, 100) });
+  });
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>평발, 족부 추나로 관리하면 편하게 걸을 수 있을까요? | 감성한의원</title>
 <meta name="description" content="성인 평발은 아치를 되돌리기보다 부담을 덜고 지지력을 키우는 관리가 목표입니다. 족부 추나·교정구·발 운동의 역할과 진료가 필요한 신호를 정리했습니다.">

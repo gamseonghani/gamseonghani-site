@@ -2,6 +2,22 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<!-- Google Analytics 4 (감성한의원) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-643ZEV47KS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-643ZEV47KS');
+  // 전화·네이버 예약 버튼 클릭 측정
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) gtag('event', 'phone_click', { link_url: h });
+    else if (h.indexOf('map.naver.com') > -1 || h.indexOf('booking.naver.com') > -1 || h.indexOf('naver.me') > -1) gtag('event', 'naver_place_click', { link_url: h.slice(0, 100) });
+  });
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>골프 후 허리통증, 왜 엉덩이 근육과 고관절을 함께 봐야 할까요? | 감성한의원</title>
 <meta name="description" content="골프 후 허리통증이 반복된다면 허리만이 아니라 고관절 회전과 엉덩이 근육, 평소 자세까지 함께 살펴봐야 하는 이유를 정리했습니다.">

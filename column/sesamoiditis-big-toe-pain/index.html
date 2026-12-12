@@ -2,6 +2,22 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<!-- Google Analytics 4 (감성한의원) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-643ZEV47KS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-643ZEV47KS');
+  // 전화·네이버 예약 버튼 클릭 측정
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) gtag('event', 'phone_click', { link_url: h });
+    else if (h.indexOf('map.naver.com') > -1 || h.indexOf('booking.naver.com') > -1 || h.indexOf('naver.me') > -1) gtag('event', 'naver_place_click', { link_url: h.slice(0, 100) });
+  });
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>엄지발가락 아래가 콕 찌르듯 아프다면, 종자골에 몰리는 체중을 보세요 | 감성한의원</title>
 <meta name="description" content="엄지발가락 뿌리 바로 아래가 디딜 때마다 콕 찌르듯 아픈 종자골염. 체중을 받아 내는 작은 뼈 두 개의 역할과 달리기·얇은 밑창·요족 같은 원인, 집에서 하는 확인과 관리법을 남양주 다산 감성한의원 권오경 원장이 설명합니다.">

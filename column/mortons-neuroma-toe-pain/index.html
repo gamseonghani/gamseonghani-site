@@ -2,6 +2,22 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<!-- Google Analytics 4 (감성한의원) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-643ZEV47KS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-643ZEV47KS');
+  // 전화·네이버 예약 버튼 클릭 측정
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) gtag('event', 'phone_click', { link_url: h });
+    else if (h.indexOf('map.naver.com') > -1 || h.indexOf('booking.naver.com') > -1 || h.indexOf('naver.me') > -1) gtag('event', 'naver_place_click', { link_url: h.slice(0, 100) });
+  });
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>발가락 사이가 찌릿하다면, 앞발에 몰리는 부담부터 살펴보세요 | 감성한의원</title>
 <meta name="description" content="셋째·넷째 발가락 사이가 찌릿하고 신발을 벗으면 나아지는 지간신경종. 발허리뼈 머리 사이에서 신경이 눌리는 원리와 좁은 신발·굽·앞발 부하 같은 원인, 집에서 하는 확인과 관리를 남양주 다산 감성한의원 권오경 원장이 설명합니다..;0">

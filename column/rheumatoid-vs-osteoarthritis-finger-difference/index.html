@@ -2,6 +2,22 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<!-- Google Analytics 4 (감성한의원) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-643ZEV47KS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-643ZEV47KS');
+  // 전화·네이버 예약 버튼 클릭 측정
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) gtag('event', 'phone_click', { link_url: h });
+    else if (h.indexOf('map.naver.com') > -1 || h.indexOf('booking.naver.com') > -1 || h.indexOf('naver.me') > -1) gtag('event', 'naver_place_click', { link_url: h.slice(0, 100) });
+  });
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>손가락 마디가 아프고 아침에 뻣뻣한데, 류마티스 관절염이랑 그냥 관절염은 뭐가 달라요? 다산동 감성한의원에서 자주 받는 질문 | 감성한의원</title>
 <meta name="description" content="손가락 마디가 아픈데 류마티스 관절염이랑 그냥 관절염은 뭐가 달라요? 연골이 닳는 퇴행성과 면역이 공격하는 류마티스의 차이, 아픈 마디 위치, 아침 뻣뻣함이 풀리는 시간, 먼저 확인할 신호와 집에서 해볼 일을 정리했습니다.">

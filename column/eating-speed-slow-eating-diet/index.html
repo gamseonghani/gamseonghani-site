@@ -2,6 +2,22 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<!-- Google Analytics 4 (감성한의원) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-643ZEV47KS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-643ZEV47KS');
+  // 전화·네이버 예약 버튼 클릭 측정
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) gtag('event', 'phone_click', { link_url: h });
+    else if (h.indexOf('map.naver.com') > -1 || h.indexOf('booking.naver.com') > -1 || h.indexOf('naver.me') > -1) gtag('event', 'naver_place_click', { link_url: h.slice(0, 100) });
+  });
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>빨리 먹으면 살찔까? 식사 속도와 천천히 먹기에 관한 연구 정리 | 감성한의원</title>
 <meta name="description" content="빨리 먹으면 살찐다는 말은 어디까지 맞을까요? 천천히 먹은 날 한 끼 섭취량이 줄었다는 실험, 씹는 횟수를 늘린 연구, 체중과의 관계에서 아직 밝혀지지 않은 부분, 그리고 내일 점심부터 해 볼 수 있는 천천히 먹기 방법을 정리했습니다.">

@@ -2,6 +2,22 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<!-- Google Analytics 4 (감성한의원) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-643ZEV47KS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-643ZEV47KS');
+  // 전화·네이버 예약 버튼 클릭 측정
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) gtag('event', 'phone_click', { link_url: h });
+    else if (h.indexOf('map.naver.com') > -1 || h.indexOf('booking.naver.com') > -1 || h.indexOf('naver.me') > -1) gtag('event', 'naver_place_click', { link_url: h.slice(0, 100) });
+  });
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>기침이 몇 주째 안 멈춰요, 언제까지 기다려야 하나요? 도농역에서 자주 듣는 질문 | 감성한의원</title>
 <meta name="description" content="감기는 나았는데 기침만 몇 주째 남아 있나요? 감기 후 기침은 보통 3주 안에, 길어도 8주 안에 잦아듭니다. 언제까지 기다려도 되는 기침인지, 검사가 먼저 필요한 신호는 무엇인지 도농역 한의사가 진료실 질문 순서대로 정리했습니다.">

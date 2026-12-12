@@ -2,6 +2,22 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<!-- Google Analytics 4 (감성한의원) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-643ZEV47KS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-643ZEV47KS');
+  // 전화·네이버 예약 버튼 클릭 측정
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) gtag('event', 'phone_click', { link_url: h });
+    else if (h.indexOf('map.naver.com') > -1 || h.indexOf('booking.naver.com') > -1 || h.indexOf('naver.me') > -1) gtag('event', 'naver_place_click', { link_url: h.slice(0, 100) });
+  });
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>생리통 때 발목 안쪽 누르라던데, 진짜 효과 있나요? 다산동 감성한의원에서 자주 받는 질문 | 감성한의원</title>
 <meta name="description" content="생리통 때 발목 안쪽을 누르면 진짜 효과가 있을까요? 연구로 확인된 내용과 한계, 삼음교의 정확한 위치와 누르는 세기, 아랫배·허리 찜질, 증상별로 함께 쓰는 혈자리, 임신 중 피할 자리와 먼저 확인할 신호까지 정리했습니다.">

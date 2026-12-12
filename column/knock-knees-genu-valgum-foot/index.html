@@ -2,6 +2,22 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<!-- Google Analytics 4 (감성한의원) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-643ZEV47KS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-643ZEV47KS');
+  // 전화·네이버 예약 버튼 클릭 측정
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) gtag('event', 'phone_click', { link_url: h });
+    else if (h.indexOf('map.naver.com') > -1 || h.indexOf('booking.naver.com') > -1 || h.indexOf('naver.me') > -1) gtag('event', 'naver_place_click', { link_url: h.slice(0, 100) });
+  });
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>X자 다리, 무릎만의 문제일까요? 발이 무너지면 무릎도 안쪽으로 모입니다 | 감성한의원</title>
 <meta name="description" content="무릎을 붙이면 발목 사이가 벌어지는 X자 다리, 외반슬. 누운 자세로 하는 복사뼈 간격 확인, 과회내와 엉덩이 근육이 무릎을 안쪽으로 모으는 원리, 집에서 하는 운동을 남양주 다산 감성한의원 권오경 원장이 설명합니다.">

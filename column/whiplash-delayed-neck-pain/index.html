@@ -2,6 +2,22 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<!-- Google Analytics 4 (감성한의원) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-643ZEV47KS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-643ZEV47KS');
+  // 전화·네이버 예약 버튼 클릭 측정
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) gtag('event', 'phone_click', { link_url: h });
+    else if (h.indexOf('map.naver.com') > -1 || h.indexOf('booking.naver.com') > -1 || h.indexOf('naver.me') > -1) gtag('event', 'naver_place_click', { link_url: h.slice(0, 100) });
+  });
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>교통사고 뒤 목 통증이 며칠 뒤에 나타나는 이유 | 감성한의원</title>
 <meta name="description" content="교통사고 뒤 하루 이틀 지나 목이 안 돌아가거나 뒤통수가 묵직하다면, 충돌 순간 늘어난 흉쇄유돌근·후두하근 같은 목 근육이 굳어 가는 경우가 많습니다. 사고 뒤 목 통증이 늦게 나타나는 이유를 남양주 다산 감성한의원 권오경 원장이 정리했습니다.">

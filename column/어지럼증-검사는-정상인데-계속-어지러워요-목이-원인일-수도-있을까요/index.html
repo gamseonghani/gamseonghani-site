@@ -2,6 +2,22 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<!-- Google Analytics 4 (감성한의원) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-643ZEV47KS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-643ZEV47KS');
+  // 전화·네이버 예약 버튼 클릭 측정
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) gtag('event', 'phone_click', { link_url: h });
+    else if (h.indexOf('map.naver.com') > -1 || h.indexOf('booking.naver.com') > -1 || h.indexOf('naver.me') > -1) gtag('event', 'naver_place_click', { link_url: h.slice(0, 100) });
+  });
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>어지럼증 검사는 정상인데 계속 어지러워요, 목이 원인일 수도 있을까요? | 감성한의원</title>
 <meta name="description" content="검사에서는 특별한 이상이 없는데 어지럼이 계속되고, 목 통증·경직이나 고개 움직임에 따라 증상이 달라진다면 경추성 어지럼증 가능성을 살펴볼 수 있습니다. 감성한의원에서는 위험한 원인을 먼저 구분한 뒤 경추의 움직임과 근육 긴장을 확인하고, 추나·침·한약을 활용해...">

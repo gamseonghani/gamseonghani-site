@@ -2,6 +2,22 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<!-- Google Analytics 4 (감성한의원) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-643ZEV47KS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-643ZEV47KS');
+  // 전화·네이버 예약 버튼 클릭 측정
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) gtag('event', 'phone_click', { link_url: h });
+    else if (h.indexOf('map.naver.com') > -1 || h.indexOf('booking.naver.com') > -1 || h.indexOf('naver.me') > -1) gtag('event', 'naver_place_click', { link_url: h.slice(0, 100) });
+  });
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>발뒤꿈치 통증, 지방패드 증후군과 족저근막염은 어떻게 다를까요? | 감성한의원</title>
 <meta name="description" content="발뒤꿈치 한가운데가 아픈 지방패드 증후군과 아침 첫발이 아픈 족저근막염, 무엇이 같고 무엇이 다를까요? 남양주 다산 감성한의원 권오경 원장이 두 질환의 공통점과 차이점, 그리고 서로 다른 관리 방향까지 표로 비교해 정리했습니다.">

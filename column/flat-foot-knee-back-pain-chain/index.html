@@ -2,6 +2,22 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<!-- Google Analytics 4 (감성한의원) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-643ZEV47KS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-643ZEV47KS');
+  // 전화·네이버 예약 버튼 클릭 측정
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) gtag('event', 'phone_click', { link_url: h });
+    else if (h.indexOf('map.naver.com') > -1 || h.indexOf('booking.naver.com') > -1 || h.indexOf('naver.me') > -1) gtag('event', 'naver_place_click', { link_url: h.slice(0, 100) });
+  });
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>무릎과 허리가 아픈데 왜 발을 볼까요? 발에서 시작되는 통증의 연결 고리 | 감성한의원</title>
 <meta name="description" content="무릎이나 허리가 아픈데 발을 보는 이유. 평발과 과회내, 짝다리에서 시작된 부담이 무릎·골반·허리로 이어지는 키네틱 체인, 평발이 통증의 원인이 되는 기준과 족부교정기의 역할을 남양주 다산 감성한의원 권오경 원장이 설명합니다.">

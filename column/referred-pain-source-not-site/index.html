@@ -2,6 +2,22 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<!-- Google Analytics 4 (감성한의원) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-643ZEV47KS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-643ZEV47KS');
+  // 전화·네이버 예약 버튼 클릭 측정
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) gtag('event', 'phone_click', { link_url: h });
+    else if (h.indexOf('map.naver.com') > -1 || h.indexOf('booking.naver.com') > -1 || h.indexOf('naver.me') > -1) gtag('event', 'naver_place_click', { link_url: h.slice(0, 100) });
+  });
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>아픈 곳과 원인이 있는 곳이 다른 이유, 통증의 아궁이를 찾습니다 | 감성한의원</title>
 <meta name="description" content="날개뼈가 아픈데 목을 보는 이유처럼, 통증은 아픈 자리와 원인이 있는 곳이 다를 수 있습니다. 연관통, 신경 길목, 보상으로 생기는 통증의 세 가지 경로와 진료에서 함께 살펴보는 것을 남양주 다산 감성한의원 권오경 원장이 정리했습니다.">
